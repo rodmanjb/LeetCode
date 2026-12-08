@@ -1,0 +1,24 @@
+# 2309. Greatest English Letter in Upper and Lower Case
+
+## Approach
+1. Loop through `s` and look at each lowercase letter
+2. If its uppercase version is also in `s`, the letter shows up in both cases
+3. Keep the biggest such letter in `result`
+4. Return `result` in uppercase (an empty string if none qualified)
+
+## Complexity
+Time: O(n²), since `i.upper() in s` scans the whole string each time  
+Aux Space: O(1)
+
+## Solution
+```python
+class Solution:
+    def greatestLetter(self, s: str) -> str:
+        result = ""
+        for i in s:
+            if i.islower():
+                if i.upper() in s:
+                    if i > result:
+                        result = i
+        return result.upper()
+```
