@@ -1,0 +1,30 @@
+# 3136. Valid Word
+
+## Approach
+1. If the word is shorter than 3 characters, return `False`
+2. It must contain at least one vowel and at least one consonant, so check both with `any(...)`
+3. Every character must be a letter or a digit. If a character isn't a vowel, consonant or digit (for example `@` or `#`), return `False`
+4. If all checks pass, return `True`
+
+## Complexity
+Time: O(n)  
+Aux Space: O(1), since the character strings are a fixed size
+
+## Solution
+```python
+class Solution:
+    def isValid(self, word: str) -> bool:
+        vowels = "aeiouAEIOU"
+        constant = "bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ"
+        ints = "1234567890"
+        if len(word) < 3:
+            return False
+        if not any(char in vowels for char in word):
+            return False
+        if not any(char in constant for char in word):
+            return False
+        for i in word:
+            if i not in vowels and i not in constant and i not in ints:
+                return False
+        return True
+```
